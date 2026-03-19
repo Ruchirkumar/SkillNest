@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="market-hero fade-up">
+    <h1>Discover top freelancers for every project</h1>
+    <p>Browse curated services, compare quality, and start contracts with confidence.</p>
+    <form method="GET" class="market-search">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search services, skills, or categories">
+    </form>
+</section>
+
+<section class="service-grid fade-up">
+    <div class="row g-4">
+        {% for gig in gigs %}
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'gig_detail' gig.id %}" class="text-decoration-none text-dark">
+                    <article class="service-card h-100">
+                        {% if gig.image %}
+                            <img src="{{ gig.image.url }}" class="service-cover" alt="{{ gig.title }}">
+                        {% else %}
+                            <div class="service-cover"></div>
+                        {% endif %}
+                        <div class="p-3">
+                            <h5 class="mb-1">{{ gig.title }}</h5>
+                            <p class="text-muted mb-2">{{ gig.description|truncatewords:16 }}</p>
+                            <p class="service-rating mb-1">Rating {{ gig.average_rating|floatformat:1 }} / 5</p>
+                            <p class="service-price mb-0">Starting at INR {{ gig.price }}</p>
+                        </div>
+                    </article>
+                </a>
+            </div>
+        {% empty %}
+            <p class="text-muted">No services found for this search.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

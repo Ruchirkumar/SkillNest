@@ -1,0 +1,72 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Create Account | SkillNest{% endblock %}
+
+{% block auth_content %}
+    <h2>Create Account</h2>
+    <p class="subtitle">Join as a client or freelancer and start collaborating.</p>
+
+    <div class="social-grid">
+        <button type="button" class="social-btn"><i class="bi bi-google"></i> Google</button>
+        <button type="button" class="social-btn"><i class="bi bi-facebook"></i> Facebook</button>
+        <button type="button" class="social-btn"><i class="bi bi-apple"></i> Apple</button>
+    </div>
+
+    <div class="separator">or register with email</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-help">{{ form.non_field_errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-person"></i>
+            {{ form.username }}
+        </div>
+        {% if form.username.errors %}
+            <div class="form-help">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-envelope"></i>
+            {{ form.email }}
+        </div>
+        {% if form.email.errors %}
+            <div class="form-help">{{ form.email.errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-briefcase"></i>
+            {{ form.role }}
+        </div>
+        {% if form.role.errors %}
+            <div class="form-help">{{ form.role.errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-lock"></i>
+            {{ form.password1 }}
+            <i id="toggleSignupPass1" class="bi bi-eye toggle-pass" onclick="togglePassword('id_password1', 'toggleSignupPass1')"></i>
+        </div>
+        {% if form.password1.errors %}
+            <div class="form-help">{{ form.password1.errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-shield-lock"></i>
+            {{ form.password2 }}
+            <i id="toggleSignupPass2" class="bi bi-eye toggle-pass" onclick="togglePassword('id_password2', 'toggleSignupPass2')"></i>
+        </div>
+        {% if form.password2.errors %}
+            <div class="form-help">{{ form.password2.errors|striptags }}</div>
+        {% endif %}
+
+        <button type="submit" class="auth-submit">Create Account</button>
+    </form>
+
+    <p class="auth-toggle">
+        Already have an account? <a href="{% url 'login' %}">Sign in</a>
+    </p>
+{% endblock %}

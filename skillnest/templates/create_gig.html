@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+    <div class="card form-card">
+        <div class="card-body">
+            <h3 class="mb-3">{{ page_title|default:"Create Service" }}</h3>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-success w-100">Save Service</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

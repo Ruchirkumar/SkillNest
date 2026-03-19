@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SkillNest Auth{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-marketing">
+            <div class="auth-brand">SkillNest</div>
+            <div class="marketing-copy">
+                <h1>Build work relationships that move your business forward.</h1>
+                <p>Hire top freelancers, launch projects faster, and collaborate in one modern workspace.</p>
+                <div class="marketing-tags">
+                    <span class="tag">Trusted Talent</span>
+                    <span class="tag">Secure Payments</span>
+                    <span class="tag">24/7 Collaboration</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-form-area">
+            <div class="auth-card">
+                {% block auth_content %}{% endblock %}
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function togglePassword(fieldId, iconId) {
+            const field = document.getElementById(fieldId);
+            const icon = document.getElementById(iconId);
+            if (!field || !icon) return;
+            const isPassword = field.type === "password";
+            field.type = isPassword ? "text" : "password";
+            icon.className = isPassword ? "bi bi-eye-slash toggle-pass" : "bi bi-eye toggle-pass";
+        }
+    </script>
+</body>
+</html>

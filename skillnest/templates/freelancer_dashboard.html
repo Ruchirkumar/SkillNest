@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Welcome {{ request.user.username }} (Freelancer)</h1>
+<h2>Available Projects:</h2>
+<ul>
+    {% for project in projects %}
+    <li>{{ project.title }} - {{ project.description }}
+        <form action="{% url 'apply_gig' project.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Apply</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

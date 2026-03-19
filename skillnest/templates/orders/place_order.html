@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contracts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contract-create-wrap">
+    <div class="contract-panel">
+        <h3 class="mb-3">Start Contract</h3>
+
+        <div class="meta-box">
+            <p><strong>Service:</strong> {{ service.title }}</p>
+            <p><strong>Freelancer:</strong> {{ service.freelancer.username }}</p>
+            <p><strong>Amount:</strong> INR {{ service.price }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-success">Create Contract</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

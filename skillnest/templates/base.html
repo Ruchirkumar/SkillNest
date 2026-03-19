@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-shell">
+            <a class="brand" href="{% url 'home' %}">SkillNest</a>
+
+            <nav class="menu-wrap">
+                <div class="dropdown-hover">
+                    <a class="menu-item" href="#">Explore</a>
+                    <div class="dropdown-menu-modern">
+                        <a class="drop-link" href="{% url 'home' %}">Browse Services</a>
+                        <a class="drop-link" href="{% url 'project_list' %}">Browse Projects</a>
+                    </div>
+                </div>
+                <a class="menu-item" href="{% url 'signup' %}">Become a Freelancer</a>
+
+                {% if user.is_authenticated %}
+                    <div class="dropdown-hover">
+                        <span class="avatar-chip">
+                            <span class="avatar-dot">{{ user.username|first|upper }}</span>
+                            {{ user.username }}
+                        </span>
+                        <div class="dropdown-menu-modern right">
+                            <a class="drop-link" href="{% url 'dashboard' %}">Dashboard</a>
+                            <a class="drop-link" href="{% url 'order_list' %}">Contracts</a>
+                            {% if user.is_freelancer %}
+                                <a class="drop-link" href="{% url 'my_gigs' %}">My Services</a>
+                                <a class="drop-link" href="{% url 'create_gig' %}">Create Service</a>
+                            {% endif %}
+                            <a class="drop-link" href="{% url 'logout' %}">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a class="menu-item" href="{% url 'login' %}">Sign in</a>
+                    <a class="menu-item primary" href="{% url 'signup' %}">Join</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="alert-wrap">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

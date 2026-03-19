@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contracts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contracts-wrap">
+    <h3 class="mb-3">My Contracts</h3>
+
+    {% for order in orders %}
+        <article class="contract-card">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <a href="{% url 'order_detail' order.id %}" class="fw-semibold text-decoration-none text-dark">
+                        Contract #{{ order.id }} - {{ order.title }}
+                    </a>
+                    <p class="text-muted mb-1">
+                        Service: {{ order.service.title|default:"Custom Project" }}
+                    </p>
+                    {% if user.is_freelancer %}
+                        <p class="text-muted mb-0">Client: {{ order.client.username }}</p>
+                    {% else %}
+                        <p class="text-muted mb-0">Freelancer: {{ order.freelancer.username }}</p>
+                    {% endif %}
+                </div>
+                <div class="text-end">
+                    <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
+                    <p class="mb-0 mt-1 fw-semibold">INR {{ order.agreed_amount }}</p>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <p class="text-muted mb-0">No contracts yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

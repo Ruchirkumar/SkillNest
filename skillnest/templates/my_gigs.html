@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="services-wrap">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0">My Services</h3>
+        <a href="{% url 'create_gig' %}" class="btn btn-success">Create Service</a>
+    </div>
+
+    <div class="row g-4">
+        {% for gig in gigs %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-manage-card h-100">
+                    {% if gig.image %}
+                        <img src="{{ gig.image.url }}" alt="{{ gig.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5>{{ gig.title }}</h5>
+                        <p class="text-muted small mb-2">{{ gig.description|truncatewords:14 }}</p>
+                        <p class="text-warning mb-1">Rating {{ gig.average_rating|floatformat:1 }}</p>
+                        <p class="text-success fw-bold mb-3">INR {{ gig.price }}</p>
+                        <a href="{% url 'gig_detail' gig.id %}" class="btn btn-dark w-100 mb-2">View</a>
+                        <a href="{% url 'edit_gig' gig.id %}" class="btn btn-outline-primary w-100 mb-2">Edit</a>
+                        <a href="{% url 'delete_gig' gig.id %}" class="btn btn-outline-danger w-100">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">No services published yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

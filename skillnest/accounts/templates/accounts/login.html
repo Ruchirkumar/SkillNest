@@ -1,0 +1,47 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Sign In | SkillNest{% endblock %}
+
+{% block auth_content %}
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to continue managing your projects and contracts.</p>
+
+    <div class="social-grid">
+        <button type="button" class="social-btn"><i class="bi bi-google"></i> Google</button>
+        <button type="button" class="social-btn"><i class="bi bi-facebook"></i> Facebook</button>
+        <button type="button" class="social-btn"><i class="bi bi-apple"></i> Apple</button>
+    </div>
+
+    <div class="separator">or sign in with email</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-help">{{ form.non_field_errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-person"></i>
+            {{ form.username }}
+        </div>
+        {% if form.username.errors %}
+            <div class="form-help">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+
+        <div class="field-wrap">
+            <i class="bi bi-lock"></i>
+            {{ form.password }}
+            <i id="toggleLoginPass" class="bi bi-eye toggle-pass" onclick="togglePassword('id_password', 'toggleLoginPass')"></i>
+        </div>
+        {% if form.password.errors %}
+            <div class="form-help">{{ form.password.errors|striptags }}</div>
+        {% endif %}
+
+        <button type="submit" class="auth-submit">Sign In</button>
+    </form>
+
+    <p class="auth-toggle">
+        New here? <a href="{% url 'signup' %}">Create an account</a>
+    </p>
+{% endblock %}

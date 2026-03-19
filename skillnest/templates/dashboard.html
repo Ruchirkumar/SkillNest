@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container dash-wrap fade-up">
+    <h3 class="dash-title">Welcome back, {{ request.user.username }}</h3>
+    <p class="dash-subtitle">Track your platform activity in one place.</p>
+
+    {% if is_freelancer_dashboard %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p class="stat-label">Total Earnings</p>
+                <p class="stat-value">INR {{ total_earnings }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Active Jobs</p>
+                <p class="stat-value">{{ active_jobs_count }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Completed Contracts</p>
+                <p class="stat-value">{{ completed_contracts }}</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <h5 class="section-title">Applied Projects</h5>
+                    {% for proposal in applied_projects %}
+                        <div class="item-card">
+                            <p class="item-title">{{ proposal.project.title }}</p>
+                            <p class="item-meta">Proposed: INR {{ proposal.proposed_price }} | {{ proposal.delivery_time_days }} days</p>
+                            <span class="status-pill status-{{ proposal.status }}">{{ proposal.get_status_display }}</span>
+                        </div>
+                    {% empty %}
+                        <p class="empty-note">No project applications yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <h5 class="section-title">Active Work</h5>
+                    {% for contract in active_work %}
+                        <div class="item-card">
+                            <p class="item-title">{{ contract.title }}</p>
+                            <p class="item-meta">Client: {{ contract.client.username }} | INR {{ contract.agreed_amount }}</p>
+                            <span class="status-pill status-{{ contract.status }}">{{ contract.get_status_display }}</span>
+                            {% if contract.status == 'in_progress' %}
+                                <div class="progress mt-2"><div class="progress-bar" style="width:65%"></div></div>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p class="empty-note">No active work currently.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p class="stat-label">Posted Projects</p>
+                <p class="stat-value">{{ project_count }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Received Bids</p>
+                <p class="stat-value">{{ bid_count }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Active Contracts</p>
+                <p class="stat-value">{{ active_contract_count }}</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <h5 class="section-title">Posted Projects</h5>
+                    {% for project in posted_projects %}
+                        <div class="item-card">
+                            <p class="item-title">{{ project.title }}</p>
+                            <p class="item-meta">Budget: INR {{ project.budget_min|default:"0" }} - {{ project.budget_max|default:"0" }}</p>
+                            <span class="status-pill status-{{ project.status }}">{{ project.get_status_display }}</span>
+                        </div>
+                    {% empty %}
+                        <p class="empty-note">No projects posted yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <h5 class="section-title">Received Bids</h5>
+                    {% for bid in received_bids %}
+                        <div class="item-card">
+                            <p class="item-title">{{ bid.project.title }}</p>
+                            <p class="item-meta">{{ bid.freelancer.username }} proposed INR {{ bid.proposed_price }}</p>
+                            <a href="{% url 'project_detail' bid.project.id %}" class="btn btn-sm btn-success mt-2">View Bids</a>
+                        </div>
+                    {% empty %}
+                        <p class="empty-note">No bids received yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <h5 class="section-title">Active Contracts</h5>
+                    {% for contract in active_contracts %}
+                        <div class="item-card">
+                            <p class="item-title">{{ contract.title }}</p>
+                            <p class="item-meta">Freelancer: {{ contract.freelancer.username }}</p>
+                            <span class="status-pill status-{{ contract.status }}">{{ contract.get_status_display }}</span>
+                            <div class="mt-2">
+                                <a href="{% url 'order_detail' contract.id %}" class="btn btn-sm btn-dark">Open Chat</a>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="empty-note">No active contracts.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

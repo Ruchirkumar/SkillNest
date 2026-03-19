@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Welcome {{ request.user.username }} (Client)</h1>
+<a href="{% url 'create_project' %}">Create New Project</a>
+<h2>My Projects:</h2>
+<ul>
+    {% for project in request.user.project_set.all %}
+    <li>{{ project.title }} - {{ project.description }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

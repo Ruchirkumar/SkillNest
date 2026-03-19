@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="detail-shell">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="panel">
+                <h2 class="mb-2">{{ gig.title }}</h2>
+                <p class="text-warning mb-3">Rating {{ gig.average_rating|floatformat:1 }} / 5</p>
+
+                {% if gig.image %}
+                    <img src="{{ gig.image.url }}" class="cover-image mb-3" alt="{{ gig.title }}">
+                {% endif %}
+
+                <p class="seller-name mb-3">By {{ gig.user.username }}</p>
+                <p>{{ gig.description }}</p>
+            </div>
+
+            <div class="panel mt-3">
+                <h5 class="mb-3">Client Reviews</h5>
+                {% for review in reviews %}
+                    <div class="review-card">
+                        <strong>{{ review.user.username }}</strong>
+                        <p class="mb-1 text-warning">Rating {{ review.rating }}/5</p>
+                        <p class="mb-0">{{ review.comment }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mb-0">No reviews yet.</p>
+                {% endfor %}
+            </div>
+
+            {% if user.is_authenticated %}
+                <div class="panel mt-3">
+                    <h5 class="mb-3">Add a Review</h5>
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button class="btn btn-success">Submit Review</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel">
+                <p class="price-tag">INR {{ gig.price }}</p>
+                <p class="seller-name">Freelancer: {{ gig.user.username }}</p>
+                {% if user.is_authenticated and user != gig.user %}
+                    <a href="{% url 'start_service_chat' gig.id %}" class="btn btn-outline-dark w-100 mb-2">Chat with Freelancer</a>
+                    <a href="{% url 'place_order' gig.id %}" class="btn btn-success w-100">Start Contract</a>
+                {% elif not user.is_authenticated %}
+                    <a href="{% url 'login' %}" class="btn btn-dark w-100">Login to Continue</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
